@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8 Days Left Until Sneh's Birthday • Dec 8</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Syne for bold headers, Inter for clean UI, Caveat for handwritten notes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Deep forest-emerald + warm coral & gold countdown aesthetic */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #052e2b;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(251, 113, 133, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(251, 191, 36, 0.16) 0%, transparent 45%),
+        linear-gradient(155deg, #042422 0%, #063532 55%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    .countdown-box {
+      background: rgba(240, 253, 250, 0.96);
+      color: #042f2e;
+      border: 2.5px solid #fbbf24;
+      box-shadow: 5px 5px 0px #fb7185;
+    }
+
+    .teaser-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .teaser-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-300 selection:text-slate-950">
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-7">
+
+    <!-- Top Countdown Hero -->
+    <header class="rounded-3xl bg-teal-950/90 border-[3px] border-amber-400 shadow-[8px_8px_0px_#fb7185] p-5 sm:p-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-300/50 text-rose-200 text-xs font-extrabold uppercase tracking-wider">
+            <span>⏳ 8 Days Left</span>
+            <span>•</span>
+            <span>Sneh • Dec 8</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Countdown To <span class="text-amber-300">Sneh’s Birthday</span>
+          </h1>
+          <p class="text-sm sm:text-base text-teal-100/90 leading-relaxed">
+            Eight days to go until December 8. Each day unlocks its teaser automatically when that day arrives—and once unlocked, you can read all unlocked notes together in one place.
+          </p>
+        </div>
+
+        <!-- Live Countdown Tiles -->
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 shrink-0">
+          <div class="countdown-box rounded-2xl px-3 py-3 sm:px-4 sm:py-4 text-center">
+            <div id="cdDays" class="font-display text-2xl sm:text-4xl font-extrabold leading-none">08</div>
+            <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-900 mt-1.5">Days</div>
+          </div>
+          <div class="countdown-box rounded-2xl px-3 py-3 sm:px-4 sm:py-4 text-center">
+            <div id="cdHours" class="font-display text-2xl sm:text-4xl font-extrabold leading-none">00</div>
+            <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-900 mt-1.5">Hours</div>
+          </div>
+          <div class="countdown-box rounded-2xl px-3 py-3 sm:px-4 sm:py-4 text-center">
+            <div id="cdMinutes" class="font-display text-2xl sm:text-4xl font-extrabold leading-none">00</div>
+            <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-900 mt-1.5">Mins</div>
+          </div>
+          <div class="countdown-box rounded-2xl px-3 py-3 sm:px-4 sm:py-4 text-center">
+            <div id="cdSeconds" class="font-display text-2xl sm:text-4xl font-extrabold leading-none">00</div>
+            <div class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-teal-900 mt-1.5">Secs</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Active Teaser Spotlight Banner -->
+    <section id="teaserSpotlight" class="rounded-3xl bg-amber-50 text-slate-950 border-[3px] border-amber-400 shadow-[7px_7px_0px_#fb7185] p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span id="spotlightBadge" class="px-3 py-1 rounded-full bg-teal-950 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+          Day 8 Out • Tap Any Day Below
+        </span>
+        <div class="flex items-center gap-2">
+          <span id="unlockedSummaryBadge" class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-700 text-emerald-950 text-xs font-extrabold">
+            0 / 8 Unlocked
+          </span>
+          <span id="spotlightEmoji" class="text-2xl">⏳</span>
+        </div>
+      </div>
+      <h2 id="spotlightTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-950">
+        8 Days Left Until December 8
+      </h2>
+      <p id="spotlightMessage" class="font-handwritten text-2xl sm:text-3xl font-bold text-slate-800 mt-2 leading-snug">
+        Tap any of the 8 countdown cards below to reveal a custom pre-birthday teaser for Sneh.
+      </p>
+    </section>
+
+    <!-- All Unlocked Messages Together (So Sneh Can Read Everything Unlocked At Once) -->
+    <section id="allUnlockedSection" class="rounded-3xl bg-teal-950/85 border-[2.5px] border-amber-400/80 shadow-[6px_6px_0px_#fb7185] p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider">
+            📖 Read Everything Unlocked
+          </span>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+            All Unlocked Messages So Far
+          </h2>
+        </div>
+        <span id="unlockedFeedCount" class="text-xs font-extrabold text-amber-300"></span>
+      </div>
+      <div id="unlockedMessagesFeed" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- 8-Day Countdown Cards Grid -->
+    <main>
+      <div id="daysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </main>
+
+  </div>
+
+  <script>
+    /**
+     * Eight pre-birthday teaser cards counting down from 8 days left (Nov 30)
+     * through 1 day left (Dec 7, birthday eve) before Sneh's birthday on December 8.
+     */
+    const EIGHT_DAY_TEASERS = [
+      {
+        daysBeforeBirthday: 8,
+        month: 11,
+        dayOfMonth: 30,
+        dateShort: "Nov 30",
+        dayLabel: "8 Days Left",
+        tag: "Kickoff",
+        emoji: "⏳",
+        headline: "The 8-Day Countdown Begins",
+        message: "Eight days until Dec 8—one whole week plus a day until your big birthday arrives!",
+        cardBg: "#ecfdf5",
+        border: "#10b981",
+        shadow: "#059669"
+      },
+      {
+        daysBeforeBirthday: 7,
+        month: 12,
+        dayOfMonth: 1,
+        dateShort: "Dec 1",
+        dayLabel: "7 Days Left",
+        tag: "One Week",
+        emoji: "🗓️",
+        headline: "Exactly One Week To Go",
+        message: "7 days left! One full week until December 8 and our 1 year 9 months milestone.",
+        cardBg: "#eff6ff",
+        border: "#3b82f6",
+        shadow: "#2563eb"
+      },
+      {
+        daysBeforeBirthday: 6,
+        month: 12,
+        dayOfMonth: 2,
+        dateShort: "Dec 2",
+        dayLabel: "6 Days Left",
+        tag: "Match Prep",
+        emoji: "⚽",
+        headline: "Football & Court Energy",
+        message: "6 days left—bringing full striker & shooter energy straight into birthday week.",
+        cardBg: "#fff7ed",
+        border: "#f97316",
+        shadow: "#ea580c"
+      },
+      {
+        daysBeforeBirthday: 5,
+        month: 12,
+        dayOfMonth: 3,
+        dateShort: "Dec 3",
+        dayLabel: "5 Days Left",
+        tag: "Stream Clash",
+        emoji: "📚",
+        headline: "Humanities vs. PCM + CS",
+        message: "5 days left! Even across different streams, you're still my favorite daily update.",
+        cardBg: "#faf5ff",
+        border: "#a855f7",
+        shadow: "#9333ea"
+      },
+      {
+        daysBeforeBirthday: 4,
+        month: 12,
+        dayOfMonth: 4,
+        dateShort: "Dec 4",
+        dayLabel: "4 Days Left",
+        tag: "Gotham Alert",
+        emoji: "🦇",
+        headline: "Dark Knight Standby",
+        message: "4 days left—Gotham's calmest hero is getting closer to his birthday spotlight.",
+        cardBg: "#f1f5f9",
+        border: "#475569",
+        shadow: "#334155"
+      },
+      {
+        daysBeforeBirthday: 3,
+        month: 12,
+        dayOfMonth: 5,
+        dateShort: "Dec 5",
+        dayLabel: "3 Days Left",
+        tag: "Almost There",
+        emoji: "🥤",
+        headline: "Three Days On The Clock",
+        message: "3 days left! Grab a cold drink or Monster and get ready for the lineup.",
+        cardBg: "#f0f9ff",
+        border: "#0ea5e9",
+        shadow: "#0284c7"
+      },
+      {
+        daysBeforeBirthday: 2,
+        month: 12,
+        dayOfMonth: 6,
+        dateShort: "Dec 6",
+        dayLabel: "2 Days Left",
+        tag: "Final Stretch",
+        emoji: "✨",
+        headline: "Two Days Till Dec 8",
+        message: "Only two days left until December 8—excitement is officially at max level.",
+        cardBg: "#fdf2f8",
+        border: "#ec4899",
+        shadow: "#db2777"
+      },
+      {
+        daysBeforeBirthday: 1,
+        month: 12,
+        dayOfMonth: 7,
+        dateShort: "Dec 7 • Eve",
+        dayLabel: "1 Day Left",
+        tag: "Birthday Eve",
+        emoji: "🎂",
+        headline: "Tomorrow Is Your Birthday, Sneh",
+        message: "1 day left! Dec 7 eve—rest up tonight because Dec 8 is officially your birthday.",
+        cardBg: "#fff1f2",
+        border: "#f43f5e",
+        shadow: "#e11d48"
+      }
+    ];
+
+    const cdDaysEl = document.getElementById("cdDays");
+    const cdHoursEl = document.getElementById("cdHours");
+    const cdMinutesEl = document.getElementById("cdMinutes");
+    const cdSecondsEl = document.getElementById("cdSeconds");
+    const daysGridEl = document.getElementById("daysGrid");
+
+    const spotlightBadge = document.getElementById("spotlightBadge");
+    const unlockedSummaryBadge = document.getElementById("unlockedSummaryBadge");
+    const spotlightEmoji = document.getElementById("spotlightEmoji");
+    const spotlightTitle = document.getElementById("spotlightTitle");
+    const spotlightMessage = document.getElementById("spotlightMessage");
+    const unlockedMessagesFeed = document.getElementById("unlockedMessagesFeed");
+    const unlockedFeedCount = document.getElementById("unlockedFeedCount");
+
+    let selectedIndex = 0;
+
+    /**
+     * Computes target December 8 date (using current year, or next year if already passed).
+     */
+    function getTargetDec8() {
+      const now = new Date();
+      let year = now.getFullYear();
+      const candidate = new Date(year, 11, 8, 0, 0, 0, 0); // Month 11 = December
+      if (candidate.getTime() <= now.getTime()) {
+        year += 1;
+      }
+      return new Date(year, 11, 8, 0, 0, 0, 0);
+    }
+
+    /**
+     * Returns the exact unlock timestamp (00:00:00 local time) for a given teaser card
+     * relative to the upcoming December 8 birthday.
+     */
+    function getUnlockDateForTeaser(item) {
+      const targetDec8 = getTargetDec8();
+      const birthdayYear = targetDec8.getFullYear();
+      return new Date(birthdayYear, item.month - 1, item.dayOfMonth, 0, 0, 0, 0);
+    }
+
+    /**
+     * Checks whether a given countdown teaser card has unlocked based on current time.
+     */
+    function isTeaserUnlocked(item, now = new Date()) {
+      return now.getTime() >= getUnlockDateForTeaser(item).getTime();
+    }
+
+    /**
+     * Returns the index of the latest unlocked card so the default spotlight matches today.
+     */
+    function getLatestUnlockedIndex(now = new Date()) {
+      let latest = -1;
+      EIGHT_DAY_TEASERS.forEach((item, idx) => {
+        if (isTeaserUnlocked(item, now)) {
+          latest = idx;
+        }
+      });
+      return latest;
+    }
+
+    /**
+     * Updates the live days, hours, minutes, and seconds countdown clock.
+     */
+    function updateCountdownClock() {
+      try {
+        const target = getTargetDec8();
+        const now = new Date();
+        const diffMs = Math.max(0, target.getTime() - now.getTime());
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        cdDaysEl.textContent = String(days).padStart(2, "0");
+        cdHoursEl.textContent = String(hours).padStart(2, "0");
+        cdMinutesEl.textContent = String(minutes).padStart(2, "0");
+        cdSecondsEl.textContent = String(seconds).padStart(2, "0");
+      } catch (err) {
+        console.error("Countdown clock error:", err);
+      }
+    }
+
+    /**
+     * Highlights a selected day teaser in the spotlight banner if unlocked,
+     * or shows a locked preview notice when a future day hasn't arrived yet.
+     */
+    function selectTeaser(index) {
+      const item = EIGHT_DAY_TEASERS[index];
+      if (!item) return;
+      selectedIndex = index;
+
+      const now = new Date();
+      const unlocked = isTeaserUnlocked(item, now);
+      const unlockedCount = EIGHT_DAY_TEASERS.filter((t) => isTeaserUnlocked(t, now)).length;
+      unlockedSummaryBadge.textContent = `${unlockedCount} / ${EIGHT_DAY_TEASERS.length} Unlocked`;
+
+      if (unlocked) {
+        spotlightBadge.textContent = `${item.dayLabel} (${item.dateShort}) • Unlocked`;
+        spotlightEmoji.textContent = item.emoji;
+        spotlightTitle.textContent = item.headline;
+        spotlightMessage.textContent = `“${item.message}”`;
+      } else {
+        spotlightBadge.textContent = `${item.dayLabel} (${item.dateShort}) • Locked`;
+        spotlightEmoji.textContent = "🔒";
+        spotlightTitle.textContent = `Locked Until ${item.dateShort}`;
+        spotlightMessage.textContent = `This message unlocks automatically on ${item.dateShort}—until then, read everything already unlocked below!`;
+      }
+
+      renderDayCards();
+      renderUnlockedMessagesFeed();
+    }
+
+    /**
+     * Renders every unlocked teaser message together in one place so Sneh can read
+     * all available notes at once without clicking one by one.
+     */
+    function renderUnlockedMessagesFeed() {
+      const now = new Date();
+      const unlockedItems = EIGHT_DAY_TEASERS.filter((item) => isTeaserUnlocked(item, now));
+
+      unlockedMessagesFeed.innerHTML = "";
+      unlockedFeedCount.textContent = `${unlockedItems.length} message${unlockedItems.length === 1 ? "" : "s"} available to read`;
+
+      if (unlockedItems.length === 0) {
+        unlockedMessagesFeed.innerHTML = `
+          <div class="md:col-span-2 rounded-2xl bg-teal-900/70 border border-amber-300/30 p-4 text-sm text-teal-100">
+            🔒 No countdown messages are unlocked yet—check back when the first day opens on <span class="font-bold text-amber-300">Nov 30 (8 Days Left)</span>!
+          </div>
+        `;
+        return;
+      }
+
+      unlockedItems.forEach((item) => {
+        const entry = document.createElement("div");
+        entry.className = "rounded-2xl p-4 text-slate-950";
+        entry.style.backgroundColor = item.cardBg;
+        entry.style.border = `2px solid ${item.border}`;
+        entry.style.boxShadow = `4px 4px 0px ${item.shadow}`;
+
+        entry.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-950 text-white text-[10px] font-extrabold uppercase tracking-wider">
+              ${item.dayLabel} • ${item.dateShort}
+            </span>
+            <span class="text-lg">${item.emoji}</span>
+          </div>
+          <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-950">
+            ${item.headline}
+          </h3>
+          <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">
+            ${item.message}
+          </p>
+        `;
+
+        unlockedMessagesFeed.appendChild(entry);
+      });
+    }
+
+    /**
+     * Renders the 8 day teaser cards, keeping future days locked with a lock badge
+     * and revealing unlocked days with their custom messages and color accents.
+     */
+    function renderDayCards() {
+      daysGridEl.innerHTML = "";
+      const now = new Date();
+
+      EIGHT_DAY_TEASERS.forEach((item, idx) => {
+        const isSelected = idx === selectedIndex;
+        const unlocked = isTeaserUnlocked(item, now);
+
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "teaser-card text-left rounded-3xl p-5 flex flex-col justify-between gap-3 cursor-pointer";
+
+        if (unlocked) {
+          card.style.backgroundColor = item.cardBg;
+          card.style.color = "#0f172a";
+          card.style.border = `${isSelected ? "3.5px" : "2.5px"} solid ${item.border}`;
+          card.style.boxShadow = `6px 6px 0px ${item.shadow}`;
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-950 text-white text-[11px] font-extrabold uppercase tracking-wider">
+                  ${item.dayLabel} • ${item.dateShort}
+                </span>
+                <span class="text-xl">${item.emoji}</span>
+              </div>
+              <h3 class="font-display text-lg font-extrabold text-slate-950 leading-snug">
+                ${item.headline}
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
+                ${item.message}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-slate-900/15 flex items-center justify-between text-[11px] font-extrabold text-slate-800">
+              <span>${item.tag} • Unlocked</span>
+              <span>${isSelected ? "Viewing ✓" : "Tap to spotlight →"}</span>
+            </div>
+          `;
+        } else {
+          card.style.backgroundColor = "#062624";
+          card.style.color = "#ccfbf1";
+          card.style.border = `${isSelected ? "3px" : "2px"} dashed rgba(251, 191, 36, 0.55)`;
+          card.style.boxShadow = `5px 5px 0px rgba(15, 23, 42, 0.85)`;
+
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-900 text-amber-300 border border-amber-400/40 text-[11px] font-extrabold uppercase tracking-wider">
+                  ${item.dayLabel} • ${item.dateShort}
+                </span>
+                <span class="text-xl">🔒</span>
+              </div>
+              <h3 class="font-display text-lg font-extrabold text-teal-100 leading-snug">
+                Locked Until ${item.dateShort}
+              </h3>
+              <p class="mt-1.5 text-xs sm:text-sm font-medium text-teal-200/75 leading-relaxed">
+                This note stays hidden until ${item.dateShort} arrives so you get a fresh surprise that day.
+              </p>
+            </div>
+            <div class="pt-2 border-t border-teal-800 flex items-center justify-between text-[11px] font-extrabold text-amber-300/90">
+              <span>🔒 Locked</span>
+              <span>${isSelected ? "Selected" : "Unlocks " + item.dateShort}</span>
+            </div>
+          `;
+        }
+
+        card.addEventListener("click", () => selectTeaser(idx));
+        daysGridEl.appendChild(card);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCountdownClock();
+      setInterval(() => {
+        updateCountdownClock();
+        renderDayCards();
+        renderUnlockedMessagesFeed();
+      }, 1000);
+
+      const latestUnlocked = getLatestUnlockedIndex();
+      selectTeaser(latestUnlocked >= 0 ? latestUnlocked : 0);
+    });
+  </script>
+</body>
+</html>
